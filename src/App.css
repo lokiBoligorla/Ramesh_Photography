@@ -1,0 +1,20 @@
+.mobile-call-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .mobile-call-btn {
+    display: block;
+  }
+}

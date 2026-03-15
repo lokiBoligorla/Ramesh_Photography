@@ -1,0 +1,183 @@
+.marriage-section {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Elegant ambient background logic */
+.marriage-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(10, 25, 47, 0) 70%);
+    pointer-events: none;
+}
+
+.marriage-section .section-title {
+    color: var(--accent-color);
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.marriage-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.marriage-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-size: 1.2rem;
+    color: #ffd1dc;
+    font-style: italic;
+    font-family: var(--font-heading);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Premium Carousel Styles */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    aspect-ratio: 16 / 9;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 1s cubic-bezier(0.8, 0, 0.2, 1);
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: sepia(10%) contrast(105%);
+    /* Film-like warmth */
+}
+
+/* Stunning Glassmorphism Overlay */
+.carousel-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 3rem 2rem 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+    display: flex;
+    align-items: flex-end;
+}
+
+.carousel-text {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUpFade 1s forwards cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+
+.carousel-text h3 {
+    color: var(--accent-color);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-heading);
+}
+
+.carousel-text p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+/* Beautiful custom dots */
+.carousel-dots {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.8rem;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    padding: 0;
+}
+
+.dot:hover {
+    border-color: var(--accent-color);
+}
+
+.dot.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: scale(1.4);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes slideUpFade {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .marriage-section .section-title {
+        font-size: 2rem;
+    }
+
+    .carousel-container {
+        aspect-ratio: 4 / 3;
+    }
+
+    .carousel-text h3 {
+        font-size: 1.6rem;
+    }
+
+    .carousel-text p {
+        font-size: 0.95rem;
+    }
+
+    .carousel-overlay {
+        padding: 2.5rem 1.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+    }
+}
